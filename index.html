@@ -69,6 +69,7 @@
       border-bottom: 1px solid var(--bordure);
     }
     .heros-logo { max-height: 140px; margin: 0 auto 20px; object-fit: contain; }
+    .heros-hexagones { max-height: 78px; margin: 0 auto 24px; object-fit: contain; }
     .heros h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--bleu-nuit); font-weight: 800; margin-bottom: 14px; }
     .heros p { max-width: 720px; margin: 0 auto 24px; color: var(--texte-attenue); font-size: 1.05rem; }
     .heros-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
@@ -129,6 +130,7 @@
         <img src="./Logo GRD Multi services.png" alt="GRD Multiservices" class="heros-logo">
         <h1>Agencement, rénovation, électricité &amp; dépannages</h1>
         <p>Interventions rigoureuses pour particuliers et professionnels autour de Saint-Gervais-sur-Roubion et Montélimar (Drôme &amp; Ardèche).</p>
+        <img src="./hexagones-grd.png" alt="Métiers GRD Multiservices" class="heros-hexagones">
         <div class="heros-actions">
           <a href="#contact" class="btn-primaire" onclick="preselectionnerDevis('Intervention générale')">Demander un devis</a>
         </div>
@@ -144,29 +146,43 @@
         <div class="grille">
           <article class="carte">
             <div>
-              <h3>Rénovation &amp; Agencement</h3>
-              <p>Cloisons, menuiserie, cuisines, rangements sur mesure et reprises d'habitat.</p>
+              <h3>Agencement</h3>
+              <p>Rangements sur mesure, cloisons, dressings, placards et optimisation d'espaces.</p>
             </div>
-            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Rénovation & Agencement')">Demander un devis</a>
+            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Agencement')">Demander un devis</a>
           </article>
           <article class="carte">
             <div>
-              <h3>Électricité &amp; Domotique</h3>
-              <p>Tableaux, appareillages, circuits dédiés, stockage solaire et pilotage.</p>
+              <h3>Rénovation immobilière</h3>
+              <p>Reprises d'habitat, cuisines, menuiserie, finitions et remise en état complète.</p>
             </div>
-            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Électricité & Domotique')">Demander un devis</a>
+            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Rénovation immobilière')">Demander un devis</a>
           </article>
           <article class="carte">
             <div>
-              <h3>Plomberie &amp; Dépannages</h3>
-              <p>Remplacements, étanchéité, équipements sanitaires et interventions ponctuelles.</p>
+              <h3>Électricité</h3>
+              <p>Tableaux, protections, appareillages, circuits dédiés et mises en sécurité.</p>
             </div>
-            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Plomberie & Dépannages')">Demander un devis</a>
+            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Électricité')">Demander un devis</a>
+          </article>
+          <article class="carte">
+            <div>
+              <h3>Domotique</h3>
+              <p>Pilotage d'équipements, automatismes, stockage solaire et gestion énergétique.</p>
+            </div>
+            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Domotique')">Demander un devis</a>
+          </article>
+          <article class="carte">
+            <div>
+              <h3>Dépannages</h3>
+              <p>Plomberie, étanchéité, équipements sanitaires et interventions ponctuelles.</p>
+            </div>
+            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Dépannages')">Demander un devis</a>
           </article>
           <article class="carte">
             <div>
               <h3>Services polyvalents</h3>
-              <p>Petits travaux, pose d'équipements, finitions et maintenance de site.</p>
+              <p>Petits travaux, pose d'équipements, ajustements et maintenance courante.</p>
             </div>
             <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Services polyvalents')">Demander un devis</a>
           </article>
@@ -228,9 +244,12 @@
               <label for="objet">Objet</label>
               <select id="objet" name="Objet">
                 <option value="Demande de devis">Demande de devis</option>
-                <option value="Dépannage">Dépannage</option>
-                <option value="Rénovation / Agencement">Rénovation / Agencement</option>
-                <option value="Électricité / Domotique">Électricité / Domotique</option>
+                <option value="Agencement">Agencement</option>
+                <option value="Rénovation immobilière">Rénovation immobilière</option>
+                <option value="Électricité">Électricité</option>
+                <option value="Domotique">Domotique</option>
+                <option value="Dépannages">Dépannages</option>
+                <option value="Services polyvalents">Services polyvalents</option>
               </select>
             </div>
             <div>
@@ -269,21 +288,24 @@
   </footer>
 
   <script>
-    const listeObjet = document.getElementById("objet");
-    const zoneMessage = document.getElementById("msg");
-    const champNom = document.getElementById("nom");
+    const objetSelect = document.getElementById("objet");
+    const msgTextarea = document.getElementById("msg");
+    const nomInput = document.getElementById("nom");
 
     function reinitialiserFormulaire() {
-      if (listeObjet) listeObjet.value = "Demande de devis";
-      if (zoneMessage) zoneMessage.value = "";
+      if (objetSelect) objetSelect.value = "Demande de devis";
+      if (msgTextarea) msgTextarea.value = "";
     }
 
     function preselectionnerDevis(lot) {
-      if (listeObjet) listeObjet.value = "Demande de devis";
-      if (zoneMessage) {
-        zoneMessage.value = "Bonjour, je souhaite un devis pour : " + lot + " (commune : ...).";
+      if (objetSelect) {
+        const optionExiste = Array.from(objetSelect.options).some((opt) => opt.value === lot);
+        objetSelect.value = optionExiste ? lot : "Demande de devis";
       }
-      setTimeout(() => { if (champNom) champNom.focus(); }, 250);
+      if (msgTextarea) {
+        msgTextarea.value = "Bonjour, je souhaite un devis pour : " + lot + " (commune : ...).";
+      }
+      setTimeout(() => { if (nomInput) nomInput.focus(); }, 250);
     }
   </script>
 </body>
