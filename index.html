@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRD Multiservices | Rénovation, Électricité &amp; Dépannage — Drôme</title>
+  <meta name="description" content="GRD Multiservices par Jean-Jacques GRUNDIG : agencement, rénovation immobilière, électricité, domotique, dépannages et services polyvalents à Saint-Gervais-sur-Roubion et secteur Montélimar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bleu-nuit: #0f2547;
+      --bleu-roi: #0284c7;
+      --bleu-clair: #f0f9ff;
+      --orange-grd: #f59e0b;
+      --orange-fonce: #d97706;
+      --texte: #0f172a;
+      --texte-attenue: #475569;
+      --fond: #f8fafc;
+      --surface: #ffffff;
+      --fond-alt: #eef2f6;
+      --bordure: #cbd5e1;
+      --rayon: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--fond);
+      color: var(--texte);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .conteneur { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--bordure);
+    }
+    .entete-interne { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 16px; }
+    .logo-entete { height: 52px; width: auto; object-fit: contain; }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav a { font-size: 0.92rem; font-weight: 600; color: var(--texte-attenue); }
+    nav a:hover { color: var(--bleu-roi); }
+
+    .btn-primaire {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
+      background: var(--orange-grd); color: var(--bleu-nuit); border: 1.5px solid var(--bleu-nuit);
+      cursor: pointer;
+    }
+    .btn-primaire:hover { background: var(--orange-fonce); }
+    .btn-secondaire {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
+      background: var(--bleu-clair); color: var(--bleu-nuit); border: 1.5px solid var(--bleu-roi);
+      cursor: pointer;
+    }
+
+    .heros {
+      padding: 60px 0; text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, var(--fond) 100%);
+      border-bottom: 1px solid var(--bordure);
+    }
+    .heros-logo { max-height: 140px; margin: 0 auto 20px; object-fit: contain; }
+    .heros h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--bleu-nuit); font-weight: 800; margin-bottom: 14px; }
+    .heros p { max-width: 720px; margin: 0 auto 24px; color: var(--texte-attenue); font-size: 1.05rem; }
+    .heros-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    section { padding: 68px 0; }
+    .fond-alt { background: var(--fond-alt); }
+    .titre-section { text-align: center; max-width: 700px; margin: 0 auto 40px; }
+    .titre-section h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--bleu-nuit); margin-bottom: 8px; }
+    .titre-section p { color: var(--texte-attenue); }
+
+    .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .carte {
+      background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .carte h3 { color: var(--bleu-nuit); font-size: 1.2rem; }
+    .carte p { color: var(--texte-attenue); font-size: 0.94rem; }
+
+    .grille-contact {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px;
+      background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 32px;
+    }
+    form { display: flex; flex-direction: column; gap: 14px; }
+    .ligne-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--bleu-nuit); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--bordure); border-radius: 10px;
+      font-family: inherit; font-size: 0.95rem;
+    }
+
+    footer { background: var(--bleu-nuit); color: #e2e8f0; padding: 40px 0 24px; text-align: center; }
+    .pied-liens { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 14px 0; font-size: 0.9rem; }
+
+    @media (max-width: 820px) {
+      .grille-contact, .ligne-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body id="haut">
+
+  <header>
+    <div class="conteneur entete-interne">
+      <a href="#haut">
+        <img src="./Logo GRD Multi services.png" alt="Logo GRD Multiservices" class="logo-entete">
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#prestations">Prestations</a>
+        <a href="#methode">Cadre &amp; Méthode</a>
+        <a href="#zone">Zone d'intervention</a>
+        <a href="#contact" class="btn-primaire" onclick="reinitialiserFormulaire()">Demander un devis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="heros">
+      <div class="conteneur">
+        <img src="./Logo GRD Multi services.png" alt="GRD Multiservices" class="heros-logo">
+        <h1>Agencement, rénovation, électricité &amp; dépannages</h1>
+        <p>Interventions rigoureuses pour particuliers et professionnels autour de Saint-Gervais-sur-Roubion et Montélimar (Drôme &amp; Ardèche).</p>
+        <div class="heros-actions">
+          <a href="#contact" class="btn-primaire" onclick="preselectionnerDevis('Intervention générale')">Demander un devis</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="prestations">
+      <div class="conteneur">
+        <div class="titre-section">
+          <h2>Prestations</h2>
+          <p>Des interventions polyvalentes adaptées à vos besoins d'aménagement, d'entretien et de remise en état.</p>
+        </div>
+        <div class="grille">
+          <article class="carte">
+            <div>
+              <h3>Rénovation &amp; Agencement</h3>
+              <p>Cloisons, menuiserie, cuisines, rangements sur mesure et reprises d'habitat.</p>
+            </div>
+            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Rénovation & Agencement')">Demander un devis</a>
+          </article>
+          <article class="carte">
+            <div>
+              <h3>Électricité &amp; Domotique</h3>
+              <p>Tableaux, appareillages, circuits dédiés, stockage solaire et pilotage.</p>
+            </div>
+            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Électricité & Domotique')">Demander un devis</a>
+          </article>
+          <article class="carte">
+            <div>
+              <h3>Plomberie &amp; Dépannages</h3>
+              <p>Remplacements, étanchéité, équipements sanitaires et interventions ponctuelles.</p>
+            </div>
+            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Plomberie & Dépannages')">Demander un devis</a>
+          </article>
+          <article class="carte">
+            <div>
+              <h3>Services polyvalents</h3>
+              <p>Petits travaux, pose d'équipements, finitions et maintenance de site.</p>
+            </div>
+            <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Services polyvalents')">Demander un devis</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="methode" class="fond-alt">
+      <div class="conteneur">
+        <div class="titre-section">
+          <h2>Cadre de travail &amp; transparence</h2>
+          <p>Chaque intervention fait l'objet d'un échange clair et d'un devis adapté au chantier.</p>
+        </div>
+        <div class="grille">
+          <article class="carte">
+            <h3>Devis clair</h3>
+            <p>Chiffrage détaillé avant intervention selon la nature des travaux, sans frais cachés.</p>
+          </article>
+          <article class="carte">
+            <h3>Standards &amp; fournitures</h3>
+            <p>Tableaux et protections, appareillages et raccords posés selon les règles de l'art (fournitures en débours ou achat direct client).</p>
+          </article>
+          <article class="carte">
+            <h3>Déplacements</h3>
+            <p>Forfait kilométrique selon zone d'intervention (Drôme / Ardèche) précisé sur le devis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="zone">
+      <div class="conteneur">
+        <div class="titre-section">
+          <h2>Zone d'intervention</h2>
+          <p>Base à Saint-Gervais-sur-Roubion (26160), interventions sur le secteur Montélimar, vallée du Rhône, Drôme et Ardèche.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="fond-alt">
+      <div class="conteneur">
+        <div class="titre-section">
+          <h2>Contact &amp; Devis</h2>
+          <p>Décris ton besoin, la commune et tes disponibilités.</p>
+        </div>
+        <div class="grille-contact">
+          <form name="contact-grd-multiservices" method="POST" action="mailto:grdjack@yahoo.fr" enctype="text/plain">
+            <div class="ligne-2">
+              <div>
+                <label for="nom">Nom / Prénom</label>
+                <input id="nom" name="Nom" type="text" required placeholder="Votre nom">
+              </div>
+              <div>
+                <label for="tel">Téléphone</label>
+                <input id="tel" name="Téléphone" type="tel" placeholder="06 .. .. .. ..">
+              </div>
+            </div>
+            <div>
+              <label for="objet">Objet</label>
+              <select id="objet" name="Objet">
+                <option value="Demande de devis">Demande de devis</option>
+                <option value="Dépannage">Dépannage</option>
+                <option value="Rénovation / Agencement">Rénovation / Agencement</option>
+                <option value="Électricité / Domotique">Électricité / Domotique</option>
+              </select>
+            </div>
+            <div>
+              <label for="msg">Message</label>
+              <textarea id="msg" name="Message" rows="5" required placeholder="Commune, nature des travaux, contraintes..."></textarea>
+            </div>
+            <button type="submit" class="btn-primaire" style="align-self: flex-start;">Envoyer la demande</button>
+          </form>
+
+          <div>
+            <p><strong>GRD Multiservices</strong> — Jean-Jacques GRUNDIG</p>
+            <p style="margin-top: 8px;"><a href="tel:0686907768">06 86 90 77 68</a></p>
+            <p><a href="mailto:grdjack@yahoo.fr">grdjack@yahoo.fr</a></p>
+            <p style="margin-top: 8px; color: var(--texte-attenue);">1 impasse des Oliviers, 26160 Saint-Gervais-sur-Roubion</p>
+            <p style="margin-top: 14px; font-size: 0.88rem; color: var(--texte-attenue);">
+              TVA non applicable, art. 293 B du CGI.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="conteneur">
+      <strong>GRD Multiservices</strong>
+      <div class="pied-liens">
+        <a href="tel:0686907768">06 86 90 77 68</a>
+        <span>•</span>
+        <a href="mailto:grdjack@yahoo.fr">grdjack@yahoo.fr</a>
+        <span>•</span>
+        <span>Saint-Gervais-sur-Roubion (26160)</span>
+      </div>
+      <small>© 2026 GRD Multiservices — Jean-Jacques GRUNDIG</small>
+    </div>
+  </footer>
+
+  <script>
+    const listeObjet = document.getElementById("objet");
+    const zoneMessage = document.getElementById("msg");
+    const champNom = document.getElementById("nom");
+
+    function reinitialiserFormulaire() {
+      if (listeObjet) listeObjet.value = "Demande de devis";
+      if (zoneMessage) zoneMessage.value = "";
+    }
+
+    function preselectionnerDevis(lot) {
+      if (listeObjet) listeObjet.value = "Demande de devis";
+      if (zoneMessage) {
+        zoneMessage.value = "Bonjour, je souhaite un devis pour : " + lot + " (commune : ...).";
+      }
+      setTimeout(() => { if (champNom) champNom.focus(); }, 250);
+    }
+  </script>
+</body>
+</html>
