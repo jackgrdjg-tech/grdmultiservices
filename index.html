@@ -3,108 +3,631 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GRD Multiservices | Rénovation, Électricité &amp; Dépannage — Drôme</title>
-  <meta name="description" content="GRD Multiservices par Jean-Jacques GRUNDIG : agencement, rénovation immobilière, électricité, domotique, dépannages et services polyvalents à Saint-Gervais-sur-Roubion et secteur Montélimar.">
+  <title>GRD Multiservices | Agencement, Rénovation, Électricité &amp; Dépannage — Drôme</title>
+  <meta name="description" content="GRD Multiservices par Jean-Jacques GRUNDIG : agencement, rénovation immobilière, électricité, domotique, dépannages et services polyvalents à Saint-Gervais-sur-Roubion, Montélimar, Drôme et Ardèche.">
+  <meta name="author" content="Jean-Jacques GRUNDIG">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bleu-nuit: #0f2547;
-      --bleu-roi: #0284c7;
-      --bleu-clair: #f0f9ff;
-      --orange-grd: #f59e0b;
-      --orange-fonce: #d97706;
-      --texte: #0f172a;
-      --texte-attenue: #475569;
-      --fond: #f8fafc;
-      --surface: #ffffff;
-      --fond-alt: #eef2f6;
-      --bordure: #cbd5e1;
-      --rayon: 14px;
+      --orange-carte: #f39c12;
+      --orange-fonce: #d98206;
+      --bleu-carte: #00a2e8;
+      --bleu-fonce: #0077b6;
+      --bleu-contour: #1565c0;
+      --vert-carte: #6bb8a8;
+      --corail-carte: #e74c3c;
+      --texte: #1f2937;
+      --texte-attenue: #4b5563;
+      --fond: #ffffff;
+      --fond-doux: #f8fafc;
+      --fond-creme: #fffaf2;
+      --bordure: #e2e8f0;
+      --ombre-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --ombre-md: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --rayon: 16px;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: var(--fond);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--fond);
       color: var(--texte);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; height: auto; display: block; }
 
-    .conteneur { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
 
+    .conteneur {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* En-tête clair */
     header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--bordure);
     }
-    .entete-interne { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 16px; }
-    .logo-entete { height: 52px; width: auto; object-fit: contain; }
-    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-    nav a { font-size: 0.92rem; font-weight: 600; color: var(--texte-attenue); }
-    nav a:hover { color: var(--bleu-roi); }
 
+    .entete-interne {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 82px;
+      gap: 20px;
+    }
+
+    .marque-lien {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      line-height: 1;
+    }
+
+    .marque-grd {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--orange-carte);
+      -webkit-text-stroke: 1.2px var(--bleu-contour);
+      paint-order: stroke fill;
+    }
+
+    .marque-texte {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--bleu-carte);
+      letter-spacing: -0.02em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--texte-attenue);
+    }
+
+    nav a:hover {
+      color: var(--bleu-fonce);
+    }
+
+    .bouton-menu-mobile {
+      display: none;
+      background: var(--fond-doux);
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 1.2rem;
+      color: var(--bleu-contour);
+      cursor: pointer;
+    }
+
+    /* Boutons */
     .btn-primaire {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 0.92rem;
-      background: var(--orange-grd); color: var(--bleu-nuit); border: 1.5px solid var(--bleu-nuit);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--orange-carte);
+      color: #ffffff !important;
+      font-weight: 800;
+      font-size: 0.94rem;
+      border: 2px solid var(--bleu-contour);
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(243, 156, 18, 0.25);
     }
-    .btn-primaire:hover { background: var(--orange-fonce); }
+
+    .btn-primaire:hover {
+      background: var(--orange-fonce);
+      transform: translateY(-1px);
+    }
+
     .btn-secondaire {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
-      background: var(--bleu-clair); color: var(--bleu-nuit); border: 1.5px solid var(--bleu-roi);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--bleu-fonce) !important;
+      border: 2px solid var(--bleu-carte);
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
+    .btn-secondaire:hover {
+      background: #eef9ff;
+      transform: translateY(-1px);
+    }
+
+    /* Héros clair avec gros hexagones */
     .heros {
-      padding: 60px 0; text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, var(--fond) 100%);
+      padding: 64px 0 72px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--fond-creme) 100%);
       border-bottom: 1px solid var(--bordure);
+      text-align: center;
     }
-    .heros-logo { max-height: 140px; margin: 0 auto 20px; object-fit: contain; }
-    .heros-hexagones { max-height: 78px; margin: 0 auto 24px; object-fit: contain; }
-    .heros h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--bleu-nuit); font-weight: 800; margin-bottom: 14px; }
-    .heros p { max-width: 720px; margin: 0 auto 24px; color: var(--texte-attenue); font-size: 1.05rem; }
-    .heros-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 
-    section { padding: 68px 0; }
-    .fond-alt { background: var(--fond-alt); }
-    .titre-section { text-align: center; max-width: 700px; margin: 0 auto 40px; }
-    .titre-section h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--bleu-nuit); margin-bottom: 8px; }
-    .titre-section p { color: var(--texte-attenue); }
-
-    .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .carte {
-      background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon);
-      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    .badge-lieu {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--bleu-fonce);
+      background: #eef9ff;
+      border: 1px solid #bae6fd;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
     }
-    .carte h3 { color: var(--bleu-nuit); font-size: 1.2rem; }
-    .carte p { color: var(--texte-attenue); font-size: 0.94rem; }
 
+    .heros h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--texte);
+      letter-spacing: -0.03em;
+      max-width: 900px;
+      margin: 0 auto 16px;
+    }
+
+    .heros h1 .accent-orange {
+      color: var(--orange-carte);
+    }
+
+    .heros h1 .accent-bleu {
+      color: var(--bleu-carte);
+    }
+
+    .heros p {
+      font-size: 1.08rem;
+      color: var(--texte-attenue);
+      max-width: 680px;
+      margin: 0 auto 34px;
+    }
+
+    .hexagones-ligne {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 0 auto 38px;
+    }
+
+    .hexagone-item {
+      width: 112px;
+      height: 122px;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.1));
+    }
+
+    .hexagone-item:hover {
+      transform: translateY(-5px) scale(1.04);
+    }
+
+    .heros-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .heros-garanties {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--bordure);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--texte-attenue);
+    }
+
+    .heros-garanties li::before {
+      content: "✓";
+      color: var(--vert-carte);
+      font-weight: 800;
+      margin-right: 7px;
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .fond-doux {
+      background: var(--fond-doux);
+    }
+
+    .entete-section {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 46px;
+    }
+
+    .surtitre {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--corail-carte);
+      margin-bottom: 8px;
+    }
+
+    .entete-section h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--texte);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .entete-section p {
+      color: var(--texte-attenue);
+      font-size: 1.02rem;
+    }
+
+    /* Grille Prestations */
+    .grille-prestations {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .carte-service {
+      background: #ffffff;
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      padding: 28px;
+      box-shadow: var(--ombre-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .carte-service:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--ombre-md);
+    }
+
+    .icone-service {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+
+    .bg-bleu { background: var(--bleu-carte); }
+    .bg-vert { background: var(--vert-carte); }
+    .bg-orange { background: var(--orange-carte); }
+    .bg-corail { background: var(--corail-carte); }
+
+    .carte-service h3 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--texte);
+      margin-bottom: 8px;
+    }
+
+    .carte-service p {
+      font-size: 0.94rem;
+      color: var(--texte-attenue);
+    }
+
+    /* Méthode */
+    .grille-methode {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .carte-methode {
+      background: #ffffff;
+      border: 1px solid var(--bordure);
+      border-top: 4px solid var(--bleu-carte);
+      border-radius: var(--rayon);
+      padding: 26px;
+      box-shadow: var(--ombre-sm);
+    }
+
+    .carte-methode:nth-child(2) {
+      border-top-color: var(--orange-carte);
+    }
+
+    .carte-methode:nth-child(3) {
+      border-top-color: var(--vert-carte);
+    }
+
+    .numero-etape {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #eef9ff;
+      color: var(--bleu-fonce);
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .carte-methode h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--texte);
+      margin-bottom: 8px;
+    }
+
+    .carte-methode p {
+      font-size: 0.93rem;
+      color: var(--texte-attenue);
+    }
+
+    /* Zone d'intervention claire */
+    .bandeau-zone {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: var(--ombre-sm);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .bandeau-zone h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+      font-weight: 800;
+      color: var(--texte);
+      margin-bottom: 10px;
+    }
+
+    .bandeau-zone p {
+      color: var(--texte-attenue);
+      font-size: 0.98rem;
+    }
+
+    .liste-villes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .pill-ville {
+      background: #eef9ff;
+      border: 1px solid #bae6fd;
+      color: var(--bleu-fonce);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Contact */
     .grille-contact {
-      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px;
-      background: var(--surface); border: 1px solid var(--bordure); border-radius: var(--rayon); padding: 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      background: #ffffff;
+      border: 1px solid var(--bordure);
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: var(--ombre-md);
     }
-    form { display: flex; flex-direction: column; gap: 14px; }
-    .ligne-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--bleu-nuit); margin-bottom: 4px; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ligne-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--texte);
+      margin-bottom: 5px;
+    }
+
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1.5px solid var(--bordure); border-radius: 10px;
-      font-family: inherit; font-size: 0.95rem;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--bordure);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--texte);
+      background: #ffffff;
     }
 
-    footer { background: var(--bleu-nuit); color: #e2e8f0; padding: 40px 0 24px; text-align: center; }
-    .pied-liens { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin: 14px 0; font-size: 0.9rem; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--bleu-carte);
+    }
 
-    @media (max-width: 820px) {
-      .grille-contact, .ligne-2 { grid-template-columns: 1fr; }
+    .infos-contact {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .liste-coords {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+    }
+
+    .liste-coords li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.96rem;
+    }
+
+    .liste-coords a {
+      color: var(--bleu-fonce);
+      font-weight: 700;
+    }
+
+    .encart-statut {
+      background: var(--fond-creme);
+      border-left: 4px solid var(--orange-carte);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 0.86rem;
+      color: var(--texte-attenue);
+    }
+
+    /* Pied de page clair */
+    footer {
+      background: var(--fond-doux);
+      color: var(--texte-attenue);
+      border-top: 2px solid var(--bordure);
+      padding: 44px 0 26px;
+    }
+
+    .pied-interne {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .pied-liens {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .pied-liens a:hover {
+      color: var(--bleu-fonce);
+    }
+
+    .pied-bas {
+      width: 100%;
+      border-top: 1px solid var(--bordure);
+      margin-top: 14px;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    /* Modale */
+    dialog {
+      border: 1px solid var(--bordure);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 680px;
+      width: 92%;
+      margin: auto;
+      background: #ffffff;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+      font-family: inherit;
+    }
+
+    @media (max-width: 860px) {
+      nav {
+        display: none;
+        position: absolute;
+        top: 82px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 1px solid var(--bordure);
+        flex-direction: column;
+        padding: 20px;
+        gap: 14px;
+        box-shadow: var(--ombre-md);
+      }
+
+      nav.ouvert {
+        display: flex;
+      }
+
+      .bouton-menu-mobile {
+        display: inline-flex;
+      }
+
+      .hexagone-item {
+        width: 78px;
+        height: 86px;
+      }
+
+      .bandeau-zone,
+      .grille-contact,
+      .ligne-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .liste-villes {
+        justify-content: flex-start;
+      }
+
+      .grille-contact,
+      .bandeau-zone {
+        padding: 24px;
+      }
     }
   </style>
 </head>
@@ -112,12 +635,14 @@
 
   <header>
     <div class="conteneur entete-interne">
-      <a href="#haut">
-        <img src="./Logo GRD Multi services.png" alt="Logo GRD Multiservices" class="logo-entete">
+      <a href="#haut" class="marque-lien" aria-label="Accueil GRD Multiservices">
+        <span class="marque-grd">GRD</span>
+        <span class="marque-texte">Multiservices</span>
       </a>
-      <nav aria-label="Navigation principale">
+      <button type="button" class="bouton-menu-mobile" id="boutonMenu" aria-label="Ouvrir le menu">☰</button>
+      <nav id="navigation" aria-label="Navigation principale">
         <a href="#prestations">Prestations</a>
-        <a href="#methode">Cadre &amp; Méthode</a>
+        <a href="#methode">Méthode</a>
         <a href="#zone">Zone d'intervention</a>
         <a href="#contact" class="btn-primaire" onclick="reinitialiserFormulaire()">Demander un devis</a>
       </nav>
@@ -127,62 +652,127 @@
   <main>
     <section class="heros">
       <div class="conteneur">
-        <img src="./Logo GRD Multi services.png" alt="GRD Multiservices" class="heros-logo">
-        <h1>Agencement, rénovation, électricité &amp; dépannages</h1>
-        <p>Interventions rigoureuses pour particuliers et professionnels autour de Saint-Gervais-sur-Roubion et Montélimar (Drôme &amp; Ardèche).</p>
-        <img src="./hexagones-grd.png" alt="Métiers GRD Multiservices" class="heros-hexagones">
-        <div class="heros-actions">
-          <a href="#contact" class="btn-primaire" onclick="preselectionnerDevis('Intervention générale')">Demander un devis</a>
+        <div class="badge-lieu">Saint-Gervais-sur-Roubion · Montélimar · Drôme &amp; Ardèche</div>
+        <h1>Agencement, rénovation, <span class="accent-orange">électricité</span> &amp; <span class="accent-bleu">dépannages</span></h1>
+        <p>Des interventions soignées, concrètes et durables pour vos travaux d'habitat, de mise en sécurité et d'entretien courant.</p>
+
+        <div class="hexagones-ligne" aria-hidden="true">
+          <svg class="hexagone-item" viewBox="0 0 100 110">
+            <polygon points="50,3 95,29 95,81 50,107 5,81 5,29" fill="#00a2e8"/>
+            <path d="M27 62 L38 40 L48 64 L60 40 L72 68" fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="hexagone-item" viewBox="0 0 100 110">
+            <polygon points="50,3 95,29 95,81 50,107 5,81 5,29" fill="#6bb8a8"/>
+            <g transform="rotate(-45 50 55)">
+              <rect x="44" y="20" width="12" height="30" rx="5" fill="#fff"/>
+              <rect x="47" y="50" width="6" height="32" fill="#fff"/>
+              <polygon points="45,82 55,82 53,90 47,90" fill="#fff"/>
+            </g>
+          </svg>
+          <svg class="hexagone-item" viewBox="0 0 100 110">
+            <polygon points="50,3 95,29 95,81 50,107 5,81 5,29" fill="#f39c12"/>
+            <g transform="rotate(42 50 55)">
+              <rect x="44" y="34" width="12" height="48" rx="6" fill="#fff"/>
+              <circle cx="50" cy="30" r="14" fill="#fff"/>
+              <rect x="44" y="14" width="12" height="16" rx="2" fill="#f39c12"/>
+            </g>
+          </svg>
+          <svg class="hexagone-item" viewBox="0 0 100 110">
+            <polygon points="50,3 95,29 95,81 50,107 5,81 5,29" fill="#e74c3c"/>
+            <g fill="#fff">
+              <rect x="34" y="38" width="34" height="18" rx="5"/>
+              <rect x="24" y="45" width="10" height="4" rx="2"/>
+              <rect x="52" y="54" width="11" height="22" rx="3" transform="rotate(12 57 65)"/>
+              <rect x="49" y="74" width="22" height="8" rx="3"/>
+            </g>
+          </svg>
         </div>
+
+        <div class="heros-actions">
+          <a href="#contact" class="btn-primaire" onclick="preselectionnerDevis('Demande de devis')">Demander un devis</a>
+          <a href="tel:0686907768" class="btn-secondaire">06 86 90 77 68</a>
+        </div>
+
+        <ul class="heros-garanties">
+          <li>Devis clair avant travaux</li>
+          <li>Matériel aux normes</li>
+          <li>Interlocuteur unique</li>
+          <li>Intervention rapide en local</li>
+        </ul>
       </div>
     </section>
 
     <section id="prestations">
       <div class="conteneur">
-        <div class="titre-section">
-          <h2>Prestations</h2>
-          <p>Des interventions polyvalentes adaptées à vos besoins d'aménagement, d'entretien et de remise en état.</p>
+        <div class="entete-section">
+          <span class="surtitre">Savoir-faire</span>
+          <h2>Nos prestations</h2>
+          <p>Un seul interlocuteur pour coordonner et réaliser vos aménagements, dépannages et rénovations.</p>
         </div>
-        <div class="grille">
-          <article class="carte">
+
+        <div class="grille-prestations">
+          <article class="carte-service">
             <div>
+              <span class="icone-service bg-bleu" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              </span>
               <h3>Agencement</h3>
-              <p>Rangements sur mesure, cloisons, dressings, placards et optimisation d'espaces.</p>
+              <p>Création de cloisons, dressings, placards, étagères sur mesure et optimisation des espaces intérieurs.</p>
             </div>
             <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Agencement')">Demander un devis</a>
           </article>
-          <article class="carte">
+
+          <article class="carte-service">
             <div>
+              <span class="icone-service bg-corail" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+              </span>
               <h3>Rénovation immobilière</h3>
-              <p>Reprises d'habitat, cuisines, menuiserie, finitions et remise en état complète.</p>
+              <p>Reprises d'habitat, pose de cuisines, menuiserie, placo, carrelage et remise en état complète de pièces.</p>
             </div>
             <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Rénovation immobilière')">Demander un devis</a>
           </article>
-          <article class="carte">
+
+          <article class="carte-service">
             <div>
+              <span class="icone-service bg-orange" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
               <h3>Électricité</h3>
-              <p>Tableaux, protections, appareillages, circuits dédiés et mises en sécurité.</p>
+              <p>Tableaux électriques, protections, appareillages, circuits dédiés, sèche-serviettes et mises en sécurité.</p>
             </div>
             <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Électricité')">Demander un devis</a>
           </article>
-          <article class="carte">
+
+          <article class="carte-service">
             <div>
+              <span class="icone-service bg-bleu" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+              </span>
               <h3>Domotique</h3>
-              <p>Pilotage d'équipements, automatismes, stockage solaire et gestion énergétique.</p>
+              <p>Pilotage d'équipements, automatismes, motorisations de portails et intégration de solutions solaires.</p>
             </div>
             <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Domotique')">Demander un devis</a>
           </article>
-          <article class="carte">
+
+          <article class="carte-service">
             <div>
+              <span class="icone-service bg-vert" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </span>
               <h3>Dépannages</h3>
-              <p>Plomberie, étanchéité, équipements sanitaires et interventions ponctuelles.</p>
+              <p>Plomberie, étanchéité, recherche de panne électrique, remplacement d'équipements et réparations rapides.</p>
             </div>
             <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Dépannages')">Demander un devis</a>
           </article>
-          <article class="carte">
+
+          <article class="carte-service">
             <div>
+              <span class="icone-service bg-orange" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </span>
               <h3>Services polyvalents</h3>
-              <p>Petits travaux, pose d'équipements, ajustements et maintenance courante.</p>
+              <p>Petits travaux d'entretien, pose de tringles, luminaires, serrures, ajustements et maintenance de locaux.</p>
             </div>
             <a href="#contact" class="btn-secondaire" onclick="preselectionnerDevis('Services polyvalents')">Demander un devis</a>
           </article>
@@ -190,24 +780,28 @@
       </div>
     </section>
 
-    <section id="methode" class="fond-alt">
+    <section id="methode" class="fond-doux">
       <div class="conteneur">
-        <div class="titre-section">
-          <h2>Cadre de travail &amp; transparence</h2>
-          <p>Chaque intervention fait l'objet d'un échange clair et d'un devis adapté au chantier.</p>
+        <div class="entete-section">
+          <span class="surtitre">Rigueur &amp; Transparence</span>
+          <h2>Cadre de travail &amp; méthode</h2>
+          <p>Une approche claire du premier échange jusqu'à la fin du chantier.</p>
         </div>
-        <div class="grille">
-          <article class="carte">
-            <h3>Devis clair</h3>
-            <p>Chiffrage détaillé avant intervention selon la nature des travaux, sans frais cachés.</p>
+        <div class="grille-methode">
+          <article class="carte-methode">
+            <span class="numero-etape">1</span>
+            <h3>Visite &amp; devis clair</h3>
+            <p>Évaluation précise sur place ou sur photos, suivie d'un devis détaillé avant tout démarrage des travaux.</p>
           </article>
-          <article class="carte">
+          <article class="carte-methode">
+            <span class="numero-etape">2</span>
             <h3>Standards &amp; fournitures</h3>
-            <p>Tableaux et protections, appareillages et raccords posés selon les règles de l'art (fournitures en débours ou achat direct client).</p>
+            <p>Pose réalisée dans les règles de l'art avec du matériel fiable (fournitures facturées en débours ou achetées directement par le client).</p>
           </article>
-          <article class="carte">
+          <article class="carte-methode">
+            <span class="numero-etape">3</span>
             <h3>Déplacements</h3>
-            <p>Forfait kilométrique selon zone d'intervention (Drôme / Ardèche) précisé sur le devis.</p>
+            <p>Forfait kilométrique défini selon la zone d'intervention (Drôme / Ardèche) et précisé clairement sur le devis.</p>
           </article>
         </div>
       </div>
@@ -215,19 +809,31 @@
 
     <section id="zone">
       <div class="conteneur">
-        <div class="titre-section">
-          <h2>Zone d'intervention</h2>
-          <p>Base à Saint-Gervais-sur-Roubion (26160), interventions sur le secteur Montélimar, vallée du Rhône, Drôme et Ardèche.</p>
+        <div class="bandeau-zone">
+          <div>
+            <h2>Zone d'intervention</h2>
+            <p>Basé à Saint-Gervais-sur-Roubion (26160), j'interviens pour les particuliers et professionnels sur le bassin de Montélimar, la vallée du Rhône, la Drôme et l'Ardèche.</p>
+          </div>
+          <div class="liste-villes">
+            <span class="pill-ville">Saint-Gervais-sur-Roubion</span>
+            <span class="pill-ville">Montélimar</span>
+            <span class="pill-ville">Marsanne</span>
+            <span class="pill-ville">La Bâtie-Rolland</span>
+            <span class="pill-ville">Loriol / Livron</span>
+            <span class="pill-ville">Vallée du Rhône</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="fond-alt">
+    <section id="contact" class="fond-doux">
       <div class="conteneur">
-        <div class="titre-section">
-          <h2>Contact &amp; Devis</h2>
-          <p>Décris ton besoin, la commune et tes disponibilités.</p>
+        <div class="entete-section">
+          <span class="surtitre">Échange &amp; Devis</span>
+          <h2>Parlons de votre projet</h2>
+          <p>Décrivez votre besoin, la commune et vos disponibilités pour une réponse rapide.</p>
         </div>
+
         <div class="grille-contact">
           <form name="contact-grd-multiservices" method="POST" action="mailto:grdjack@yahoo.fr" enctype="text/plain">
             <div class="ligne-2">
@@ -241,7 +847,7 @@
               </div>
             </div>
             <div>
-              <label for="objet">Objet</label>
+              <label for="objet">Nature de la demande</label>
               <select id="objet" name="Objet">
                 <option value="Demande de devis">Demande de devis</option>
                 <option value="Agencement">Agencement</option>
@@ -254,19 +860,40 @@
             </div>
             <div>
               <label for="msg">Message</label>
-              <textarea id="msg" name="Message" rows="5" required placeholder="Commune, nature des travaux, contraintes..."></textarea>
+              <textarea id="msg" name="Message" rows="5" required placeholder="Commune, nature des travaux, délai souhaité..."></textarea>
             </div>
             <button type="submit" class="btn-primaire" style="align-self: flex-start;">Envoyer la demande</button>
           </form>
 
-          <div>
-            <p><strong>GRD Multiservices</strong> — Jean-Jacques GRUNDIG</p>
-            <p style="margin-top: 8px;"><a href="tel:0686907768">06 86 90 77 68</a></p>
-            <p><a href="mailto:grdjack@yahoo.fr">grdjack@yahoo.fr</a></p>
-            <p style="margin-top: 8px; color: var(--texte-attenue);">1 impasse des Oliviers, 26160 Saint-Gervais-sur-Roubion</p>
-            <p style="margin-top: 14px; font-size: 0.88rem; color: var(--texte-attenue);">
-              TVA non applicable, art. 293 B du CGI.
-            </p>
+          <div class="infos-contact">
+            <ul class="liste-coords">
+              <li>
+                <span>🏛️</span>
+                <div>
+                  <strong>GRD Multiservices</strong><br>
+                  <span style="color: var(--texte-attenue); font-size: 0.9rem;">Jean-Jacques GRUNDIG</span>
+                </div>
+              </li>
+              <li>
+                <span>📞</span>
+                <div>
+                  <a href="tel:0686907768">06 86 90 77 68</a><br>
+                  <span style="color: var(--texte-attenue); font-size: 0.85rem;">Appels, SMS &amp; WhatsApp</span>
+                </div>
+              </li>
+              <li>
+                <span>✉️</span>
+                <div><a href="mailto:grdjack@yahoo.fr">grdjack@yahoo.fr</a></div>
+              </li>
+              <li>
+                <span>📍</span>
+                <div>1 impasse des Oliviers<br>26160 Saint-Gervais-sur-Roubion</div>
+              </li>
+            </ul>
+
+            <div class="encart-statut">
+              <strong>Statut :</strong> Auto-entrepreneur (GRD Distribution) — TVA non applicable, art. 293 B du CGI.
+            </div>
           </div>
         </div>
       </div>
@@ -274,8 +901,11 @@
   </main>
 
   <footer>
-    <div class="conteneur">
-      <strong>GRD Multiservices</strong>
+    <div class="conteneur pied-interne">
+      <span class="marque-lien">
+        <span class="marque-grd">GRD</span>
+        <span class="marque-texte">Multiservices</span>
+      </span>
       <div class="pied-liens">
         <a href="tel:0686907768">06 86 90 77 68</a>
         <span>•</span>
@@ -283,14 +913,46 @@
         <span>•</span>
         <span>Saint-Gervais-sur-Roubion (26160)</span>
       </div>
-      <small>© 2026 GRD Multiservices — Jean-Jacques GRUNDIG</small>
+      <div class="pied-bas">
+        <span>© 2026 GRD Multiservices — Jean-Jacques GRUNDIG</span>
+        <a href="javascript:void(0)" onclick="document.getElementById('modaleMentions').showModal()" style="text-decoration: underline;">Mentions légales</a>
+      </div>
     </div>
   </footer>
 
+  <dialog id="modaleMentions">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--bordure); padding-bottom: 12px; margin-bottom: 16px;">
+      <h3 style="color: var(--texte); font-size: 1.35rem;">Mentions légales</h3>
+      <button type="button" onclick="document.getElementById('modaleMentions').close()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--texte-attenue);">&times;</button>
+    </div>
+    <div style="font-size: 0.92rem; color: var(--texte-attenue); display: grid; gap: 12px;">
+      <p><strong>Éditeur :</strong> GRD Multiservices (GRD Distribution) — Jean-Jacques GRUNDIG, 1 impasse des Oliviers, 26160 Saint-Gervais-sur-Roubion.</p>
+      <p><strong>Contact :</strong> 06 86 90 77 68 — grdjack@yahoo.fr</p>
+      <p><strong>TVA :</strong> TVA non applicable, art. 293 B du CGI.</p>
+      <p><strong>Données personnelles (RGPD) :</strong> Les informations saisies dans le formulaire servent uniquement à répondre à votre demande de devis ou de renseignement. Elles ne sont ni cédées ni revendues.</p>
+    </div>
+    <div style="margin-top: 20px; text-align: right;">
+      <button type="button" class="btn-primaire" onclick="document.getElementById('modaleMentions').close()">Fermer</button>
+    </div>
+  </dialog>
+
   <script>
+    const boutonMenu = document.getElementById("boutonMenu");
+    const navigation = document.getElementById("navigation");
     const objetSelect = document.getElementById("objet");
     const msgTextarea = document.getElementById("msg");
     const nomInput = document.getElementById("nom");
+
+    if (boutonMenu && navigation) {
+      boutonMenu.addEventListener("click", () => {
+        navigation.classList.toggle("ouvert");
+      });
+      navigation.querySelectorAll("a").forEach((lien) => {
+        lien.addEventListener("click", () => {
+          navigation.classList.remove("ouvert");
+        });
+      });
+    }
 
     function reinitialiserFormulaire() {
       if (objetSelect) objetSelect.value = "Demande de devis";
